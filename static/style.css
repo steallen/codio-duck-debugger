@@ -1,0 +1,72 @@
+:root {
+  --bg: #f6f5f0;
+  --card: #ffffff;
+  --text: #1f2328;
+  --muted: #646b73;
+  --border: #dedcd3;
+  --accent: #e0a100;
+  --accent-text: #1f2328;
+  --pass: #1a7f37;
+  --fail: #c62828;
+  --code-bg: #fbfaf6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17191c;
+    --card: #1f2226;
+    --text: #e8e6e1;
+    --muted: #9aa0a6;
+    --border: #33373c;
+    --accent: #f2b824;
+    --accent-text: #17191c;
+    --pass: #4cc26a;
+    --fail: #ff6b6b;
+    --code-bg: #191b1e;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 20px; border-bottom: 1px solid var(--border); }
+.brand { font-weight: 700; font-size: 18px; }
+.duck { font-size: 22px; }
+.pill { display: inline-block; padding: 2px 10px; border: 1px solid var(--border); border-radius: 999px; font-size: 13px; color: var(--muted); }
+.pill.ok { color: var(--pass); border-color: var(--pass); }
+.pill.warn { color: var(--accent); border-color: var(--accent); }
+.controls { display: flex; gap: 12px; align-items: end; flex-wrap: wrap; padding: 14px 20px; }
+.controls label { display: flex; flex-direction: column; font-size: 13px; color: var(--muted); gap: 4px; }
+main { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; padding: 0 20px 24px; }
+@media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+.col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+h2, h3 { margin: 0 0 8px; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.buttons { display: flex; gap: 8px; }
+button, select { font: inherit; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer; }
+button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 600; }
+button.ghost { background: transparent; color: var(--muted); }
+button:disabled { opacity: .5; cursor: default; }
+textarea { width: 100%; font: inherit; color: var(--text); background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px; resize: vertical; }
+#code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; min-height: 240px; tab-size: 4; white-space: pre; margin-top: 8px; }
+pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+.tests { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
+.tests td, .tests th { text-align: left; padding: 6px 8px; border-top: 1px solid var(--border); vertical-align: top; overflow-wrap: anywhere; }
+.tests th { color: var(--muted); font-weight: 500; font-size: 13px; }
+.pass { color: var(--pass); font-weight: 600; }
+.fail { color: var(--fail); font-weight: 600; }
+.results { margin-top: 10px; }
+.results .error { color: var(--fail); white-space: pre-wrap; }
+.results pre.output { background: var(--code-bg); border: 1px solid var(--border); padding: 8px; border-radius: 6px; overflow-x: auto; }
+.notice { color: var(--muted); font-size: 13px; }
+.badge { font-size: 12px; color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; margin-left: 6px; }
+.chat-card { position: sticky; top: 12px; }
+.chat { display: flex; flex-direction: column; gap: 8px; max-height: 50vh; overflow-y: auto; margin: 8px 0; }
+.msg { padding: 8px 12px; border-radius: 10px; max-width: 90%; white-space: pre-wrap; overflow-wrap: anywhere; }
+.msg.user { align-self: flex-end; background: var(--accent); color: var(--accent-text); }
+.msg.assistant { align-self: flex-start; background: var(--code-bg); border: 1px solid var(--border); }
+.msg.thinking { opacity: .6; font-style: italic; }
+#chat-form { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+#reveal-box { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 12px; }
+#reveal-box pre { background: var(--code-bg); border: 1px solid var(--border); padding: 10px; border-radius: 6px; overflow-x: auto; }
+#submit-card .row { margin-top: 8px; }

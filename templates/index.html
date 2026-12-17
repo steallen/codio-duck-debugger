@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rubber Duck Debugger</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="duck" aria-hidden="true">🦆</span> Rubber Duck Debugger</div>
+    <div class="status">
+      {% if llm_enabled %}<span class="pill ok">LLM: {{ model }}</span>{% else %}<span class="pill warn" title="Set ANTHROPIC_API_KEY to enable generated problems and the AI duck">Offline mode: built-in problems</span>{% endif %}
+      <span class="pill" id="solved-count">Solved: 0</span>
+    </div>
+  </header>
+
+  <section class="controls">
+    <label>Topic
+      <select id="topic">
+        <option value="">Surprise me</option>
+        {% for t in topics %}<option value="{{ t }}">{{ t }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Difficulty
+      <select id="difficulty">
+        {% for d in difficulties %}<option value="{{ d }}">{{ d }}</option>{% endfor %}
+      </select>
+    </label>
+    <button id="generate" class="primary">New problem</button>
+    <span id="notice" class="notice" role="status"></span>
+  </section>
+
+  <main>
+    <div class="col">
+      <article id="problem" class="card">
+        <p class="muted">Pick a topic and difficulty, then click <strong>New problem</strong>. You'll get a Python function with a bug in it. Find it, fix it, and explain it.</p>
+      </article>
+
+      <div class="card editor-card" hidden id="editor-card">
+        <div class="row">
+          <h3>Your code</h3>
+          <div class="buttons">
+            <button id="reset">Reset code</button>
+            <button id="run" class="primary">Run tests</button>
+          </div>
+        </div>
+        <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code editor"></textarea>
+        <div id="results" class="results" aria-live="polite"></div>
+      </div>
+
+      <div class="card" hidden id="submit-card">
+        <h3>Submit your fix</h3>
+        <p class="muted">When every test passes, explain in your own words what the bug was and why your fix works.</p>
+        <textarea id="explanation" rows="4" placeholder="The bug was... It caused... My fix works because..."></textarea>
+        <div class="row">
+          <button id="reveal" class="ghost">Give up &amp; reveal solution</button>
+          <button id="submit" class="primary">Submit</button>
+        </div>
+        <div id="reveal-box" hidden></div>
+      </div>
+    </div>
+
+    <aside class="col">
+      <div class="card chat-card">
+        <h3><span aria-hidden="true">🦆</span> Talk to the duck</h3>
+        <p class="muted small">Explain your code to the duck. It asks questions to help you think; it won't hand you the answer.</p>
+        <div id="chat" class="chat" aria-live="polite"></div>
+        <form id="chat-form">
+          <textarea id="chat-input" rows="3" placeholder="e.g. I think the loop is fine, but test 2 returns 0..." disabled></textarea>
+          <button class="primary" id="chat-send" disabled>Send</button>
+        </form>
+      </div>
+    </aside>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

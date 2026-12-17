@@ -1,0 +1,9 @@
+{
+  "commands": {
+    "Install": "bash setup.sh",
+    "Start Duck Debugger": "bash run.sh"
+  },
+  "preview": {
+    "Duck Debugger": "https://{{domain3000}}/"
+  }
+}
